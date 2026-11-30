@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prova de conceito do gPanosso para administração de locações.">
+  <title>gPanosso | Portal de locações</title>
+  <link rel="stylesheet" href="css/portal.css">
+  <script src="js/fluxo-locacao.js" defer></script>
+  <script src="js/carteira.js" defer></script>
+  <script src="js/manutencao.js" defer></script>
+  <script src="js/portal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#operacao" aria-label="gPanosso, fila diária">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5V21h-7v-7h-4v7H3z"></path>
+            <path d="M18 5v2.5"></path>
+          </svg>
+        </span>
+        <span class="brand-name">gPanosso</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Áreas do portal">
+        <p class="nav-label">Operação</p>
+        <a class="nav-link" href="#operacao" data-screen="operacao" aria-current="page">
+          <span class="icon" data-icon="queue" aria-hidden="true"></span>
+          Fila diária
+        </a>
+        <a class="nav-link" href="#imoveis" data-screen="imoveis">
+          <span class="icon" data-icon="building" aria-hidden="true"></span>
+          Imóveis
+        </a>
+        <a class="nav-link" href="#contratos" data-screen="contratos">
+          <span class="icon" data-icon="contracts" aria-hidden="true"></span>
+          Contratos
+        </a>
+        <a class="nav-link" href="#manutencao" data-screen="manutencao">
+          <span class="icon" data-icon="maintenance" aria-hidden="true"></span>
+          Manutenção
+        </a>
+        <p class="nav-label">Portais</p>
+        <a class="nav-link" href="#inquilino" data-screen="inquilino">
+          <span class="icon" data-icon="invoice" aria-hidden="true"></span>
+          Inquilino
+        </a>
+        <a class="nav-link" href="#proprietario" data-screen="proprietario">
+          <span class="icon" data-icon="person" aria-hidden="true"></span>
+          Proprietário
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="workspace-avatar" aria-hidden="true">ID</span>
+        <div class="workspace-name"><strong>Imobiliária Demo</strong><small>Administração de locações</small></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <p class="breadcrumbs"><span>Portal de locações</span><span aria-hidden="true">/</span><strong id="localizacao">Fila diária</strong></p>
+        <div class="topbar-actions">
+          <span class="demo-badge">Prova de conceito</span>
+          <button class="button button-secondary button-small" data-action="reiniciar" type="button">
+            <span class="icon" data-icon="reset" aria-hidden="true"></span>
+            Reiniciar cenário
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="conteudo" tabindex="-1">
+        <p id="feedback" class="callout feedback" role="status" aria-atomic="true"></p>
+        <section class="screen" id="operacao" aria-labelledby="titulo-operacao"></section>
+        <section class="screen" id="imoveis" aria-labelledby="titulo-imoveis" hidden></section>
+        <section class="screen" id="contratos" aria-labelledby="titulo-contratos" hidden></section>
+        <section class="screen" id="manutencao" aria-labelledby="titulo-manutencao" hidden></section>
+        <section class="screen" id="inquilino" aria-labelledby="titulo-inquilino" hidden></section>
+        <section class="screen" id="proprietario" aria-labelledby="titulo-proprietario" hidden></section>
+        <noscript><p class="callout">Ative o JavaScript do navegador para experimentar o portal.</p></noscript>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

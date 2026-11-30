@@ -1,0 +1,8 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    { "idx": 0, "version": "7", "when": 1795996800000, "tag": "0000_imoveis", "breakpoints": true },
+    { "idx": 1, "version": "7", "when": 1795996800001, "tag": "0001_acessos_imoveis", "breakpoints": true }
+  ]
+}

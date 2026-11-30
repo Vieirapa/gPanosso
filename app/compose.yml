@@ -1,0 +1,36 @@
+x-postgres: &postgres
+  image: postgres:18
+  configs:
+    - source: portal-role
+      target: /docker-entrypoint-initdb.d/01-portal-role.sql
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U migration"]
+    interval: 2s
+    timeout: 3s
+    retries: 20
+
+services:
+  db:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: migration
+      POSTGRES_PASSWORD: migration_local
+      POSTGRES_DB: gpanosso
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql"]
+  db-test:
+    <<: *postgres
+    profiles: ["test"]
+    environment:
+      POSTGRES_USER: migration
+      POSTGRES_PASSWORD: migration_local
+      POSTGRES_DB: gpanosso_test
+    ports: ["127.0.0.1:55433:5432"]
+    tmpfs: ["/var/lib/postgresql"]
+
+configs:
+  portal-role:
+    file: ./scripts/portal-role.sql
+
+volumes:
+  pgdata:
